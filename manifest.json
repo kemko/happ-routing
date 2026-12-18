@@ -1,18 +1,18 @@
 {
-  "built_at": "2026-12-17T09:42:34.963817295Z",
+  "built_at": "2026-12-18T09:29:16.330184641Z",
   "inputs": [
     {
       "kind": "domains",
       "tag": "ai",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list",
-      "sha256": "33aa84803583e5f736bd676c075cf62ff8d58c856895cb868e7fe27267827a76",
+      "sha256": "d32eca4f3080c4255bd8241d4f3912ed6b045f35de92e27a25c5dcf4a2bbdfe3",
       "entries": 241
     },
     {
       "kind": "domains",
       "tag": "ai-cn",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-cn.list",
-      "sha256": "132faacf6e63634ac1f729eae7a6316d83323c49094d328bd8097fb72cb7f1f4",
+      "sha256": "811bbd4b6fd66c3f426600a6c808f89c9b205e71ee874c5212d35872ea8a8750",
       "entries": 133
     },
     {
@@ -117,8 +117,8 @@
       "kind": "ips",
       "tag": "rkn-ip",
       "url": "https://raw.githubusercontent.com/Noktomezo/RussiaFancyLists/main/lists/blacklist/ipsets/full.lst",
-      "sha256": "e019c169e290581e12ad043b2f7d807aae8a188349076c73cbe7a42c2ba5e375",
-      "entries": 58331
+      "sha256": "a4f168a4f5502842962dcf3a4f1d3bcd79f1a8a239a42349d6d378e6048e7874",
+      "entries": 58343
     }
   ],
   "outputs": [
@@ -129,8 +129,8 @@
     },
     {
       "name": "geoip.dat",
-      "sha256": "ee19064b39820f12d4ff18949c6561e936069edf196345ba4d7fd9e439542350",
-      "bytes": 1187268
+      "sha256": "433ab4c4985ea0cd45fd163ffac52470269a0e403c3b57e610b83e5f0d627ea5",
+      "bytes": 1187508
     },
     {
       "name": "mihomo/direct-domains.txt",
@@ -149,8 +149,8 @@
     },
     {
       "name": "mihomo/proxy-ips.txt",
-      "sha256": "cc0b6662d2496c02ef0ca63918afbff3288fd6fa2c4cf5d467403138d823b366",
-      "bytes": 989354
+      "sha256": "d7b70cf4b2cf8856b1941630cdbabc30d5f02c4a8296ceca87d229fdd6948ac9",
+      "bytes": 989550
     }
   ]
 }
