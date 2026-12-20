@@ -5,25 +5,25 @@
 
 ## Подключение Happ
 
-1. Откройте [ссылку импорта](https://raw.githubusercontent.com/kemko/happ-routing/release/happ-import-link.txt), скопируйте её и импортируйте в Happ как профиль маршрутизации.
+1. Скачайте [файл со ссылкой импорта](https://github.com/kemko/happ-routing/releases/latest/download/happ-import-link.txt), скопируйте из него строку `happ://routing/add/…` и импортируйте её в Happ как профиль маршрутизации.
 2. Выберите профиль у нужной подписки, дождитесь загрузки геофайлов и переподключитесь.
 
-Либо вставьте [готовый JSON](https://raw.githubusercontent.com/kemko/happ-routing/release/happ-routing.json) в [редактор Happ](https://routing.happ.su/ru) и импортируйте полученную ссылку.
+Либо вставьте [готовый JSON](https://github.com/kemko/happ-routing/releases/latest/download/happ-routing.json) в [редактор Happ](https://routing.happ.su/ru) и импортируйте полученную ссылку.
 
 Постоянные адреса баз:
 
 ```text
-https://raw.githubusercontent.com/kemko/happ-routing/release/geosite.dat
-https://raw.githubusercontent.com/kemko/happ-routing/release/geoip.dat
+https://github.com/kemko/happ-routing/releases/latest/download/geosite.dat
+https://github.com/kemko/happ-routing/releases/latest/download/geoip.dat
 ```
 
-При переходе со старого профиля один раз импортируйте новый и переподключитесь. В нём используются постоянные ссылки `geosite:routing-direct`, `geosite:routing-proxy`, `geoip:routing-direct`, `geoip:routing-proxy`. Ручные домены и выбранные категории разворачиваются внутрь этих наборов при сборке: после изменения их состава достаточно обновления геобаз, повторный импорт профиля не нужен. Настройки DNS и другие параметры самого профиля таким способом не обновляются.
+Если профиль использует адреса `raw.githubusercontent.com/kemko/happ-routing/release/`, один раз импортируйте новый профиль в ту же подписку и переподключитесь. Ветка `release` больше не обновляется. Импорт заменит одноимённый профиль, включая локальные изменения. В нём используются постоянные ссылки `geosite:routing-direct`, `geosite:routing-proxy`, `geoip:routing-direct`, `geoip:routing-proxy`. Ручные домены и выбранные категории разворачиваются внутрь этих наборов при сборке: после изменения их состава достаточно обновления геобаз, повторный импорт профиля не нужен. Настройки DNS и другие параметры самого профиля таким способом не обновляются.
 
 ## Подключение Mihomo / XKeen
 
-В существующем конфиге замените целиком блоки `rule-providers` и `rules` содержимым [mihomo-rules.yaml](mihomo-rules.yaml). Готовая копия публикуется и в [release](https://raw.githubusercontent.com/kemko/happ-routing/release/mihomo-rules.yaml). Сохраните локальные `proxies`, группу `Proxy`, DNS, порты и настройки XKeen. Учётные данные серверов не входят в общий экспорт.
+В существующем конфиге замените целиком блоки `rule-providers` и `rules` содержимым [mihomo-rules.yaml](mihomo-rules.yaml). Готовая копия публикуется и в [последнем релизе](https://github.com/kemko/happ-routing/releases/latest/download/mihomo-rules.yaml). Сохраните локальные `proxies`, группу `Proxy`, DNS, порты и настройки XKeen. Учётные данные серверов не входят в общий экспорт.
 
-Проверьте итоговый конфиг через `mihomo -t` с фактическими путями вашей установки, затем перезапустите XKeen обычным способом. Подключайте новые URL после публикации первой сборки с MRS.
+Если четыре набора уже подключены из старой ветки, замените только их URL на адреса из фрагмента. Проверьте итоговый конфиг через `mihomo -t` с фактическими путями вашей установки, затем перезагрузите конфигурацию Mihomo.
 
 Провайдеры обновляются раз в час (`interval: 3600`). Сначала проверяются прямые доменные исключения, затем домены VPN, затем прямые и проксируемые IP. Если ни одно правило не совпало, используется `DIRECT`. Параметра `no-resolve` нет: после доменных правил Mihomo может разрешить имя для проверки IP, что соответствует выбранному принципу Happ `IPIfNonMatch`.
 
@@ -31,10 +31,10 @@ https://raw.githubusercontent.com/kemko/happ-routing/release/geoip.dat
 
 | Набор | Happ | Mihomo |
 | --- | --- | --- |
-| Прямые домены | `geosite:routing-direct` | `mihomo/direct-domains.mrs` |
-| Домены VPN | `geosite:routing-proxy` | `mihomo/proxy-domains.mrs` |
-| Прямые IP | `geoip:routing-direct` | `mihomo/direct-ips.mrs` |
-| IP VPN | `geoip:routing-proxy` | `mihomo/proxy-ips.mrs` |
+| Прямые домены | `geosite:routing-direct` | [direct-domains.mrs](https://github.com/kemko/happ-routing/releases/latest/download/direct-domains.mrs) |
+| Домены VPN | `geosite:routing-proxy` | [proxy-domains.mrs](https://github.com/kemko/happ-routing/releases/latest/download/proxy-domains.mrs) |
+| Прямые IP | `geoip:routing-direct` | [direct-ips.mrs](https://github.com/kemko/happ-routing/releases/latest/download/direct-ips.mrs) |
+| IP VPN | `geoip:routing-proxy` | [proxy-ips.mrs](https://github.com/kemko/happ-routing/releases/latest/download/proxy-ips.mrs) |
 
 ## Состав
 
@@ -64,13 +64,13 @@ AI используется целиком, включая китайские с
 
 ## Обновление
 
-GitHub Actions ежедневно в 03:17 UTC (06:17 по Москве) скачивает все списки заново, проверяет их, собирает базы и публикует результат в ветку `release`. Также есть ручной запуск **Actions → Update geodata → Run workflow**. Изменения источников, профиля и сборщика запускают сборку автоматически.
+GitHub Actions ежедневно в 03:17 UTC (06:17 по Москве) скачивает все списки заново, проверяет их, собирает базы и публикует [GitHub Release](https://github.com/kemko/happ-routing/releases/latest). Также есть ручной запуск **Actions → Update geodata → Run workflow** из `main`. Изменения источников, профиля и сборщика запускают сборку автоматически.
 
-В `main` хранится код. В `release` каждая изменившаяся сборка добавляется обычным коммитом: история файлов сохраняется, изменения можно сравнивать между коммитами. История начинается с текущего состояния ветки; ранее перезаписанные сборки автоматически не восстанавливаются. Не редактируйте её вручную. При ошибке загрузки или разбора публикация не выполняется и предыдущая сборка остаётся доступной.
+Каждая публикация создаёт отдельный релиз с тегом `geodata-<run_id>-<run_attempt>`. GitHub CLI загружает файлы в черновик и после успешной загрузки публикует его как Latest. Постоянные ссылки `releases/latest/download/<имя файла>` ведут на последнюю опубликованную сборку. Предыдущие версии доступны в [истории релизов](https://github.com/kemko/happ-routing/releases). В PR сборка проверяется без публикации.
 
 Домены с DNS-меткой длиннее 63 байт или полным именем длиннее 253 байт пропускаются с предупреждением в логе: такие имена не могут использоваться в DNS. Остальные ошибки формата и списки без допустимых записей останавливают сборку.
 
-Каждая сборка публикует исходные скачанные списки в `sources/`, снимок общей политики в `routing-policy.json`, их URL, количество записей и SHA-256 входных списков в `manifest.json`, а также контрольные суммы готовых файлов в `SHA256SUMS`. Текстовые наборы `mihomo/*.txt` содержат те же записи, что и итоговые категории геобаз; MRS создаются официальной командой `mihomo convert-ruleset`. Версия и SHA-256 конвертера закреплены в workflow.
+В `sources.tar.gz` входят исходные списки, `sources.json`, лицензии и текстовые наборы `mihomo/*.txt`. Файл `manifest.json` содержит URL, количество записей и SHA-256 входных списков. Снимок общей политики доступен в `routing-policy.json`. Скачайте файлы релиза в один каталог и выполните `sha256sum -c SHA256SUMS` для проверки. MRS создаются командой `mihomo convert-ruleset`. Версия и SHA-256 конвертера закреплены в workflow.
 
 Частота сборки и частота обновления в Happ различаются: согласно [документации Happ](https://github.com/HappDev/happ_su/blob/main/dev-docs/routing.md), клиент ограничивает обновление геофайлов. CI не меняет настройки уже установленного приложения.
 
@@ -86,9 +86,10 @@ python3 -m unittest discover -s scripts
 go run .
 python3 scripts/profile.py
 bash scripts/mihomo.sh
+bash scripts/release.sh
 ```
 
-Результат появится в `dist/`. Для изменения политики редактируйте только `happ-routing.json`, для изменения источников — только `sources.json`. Сгенерированные файлы и правила на клиентах вручную не синхронизируются. В CI также проверяются преобразование MRS туда и обратно, готовый фрагмент Mihomo с локальными наборами и контрольные суммы.
+Готовые файлы релиза появятся в `dist/release/`. Для изменения политики редактируйте только `happ-routing.json`, для изменения источников — только `sources.json`. Сгенерированные файлы и правила на клиентах вручную не синхронизируются. В CI также проверяются преобразование MRS туда и обратно, готовый фрагмент Mihomo с локальными наборами и контрольные суммы.
 
 ## Источники и лицензии
 

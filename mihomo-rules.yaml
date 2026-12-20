@@ -6,7 +6,7 @@ rule-providers:
     behavior: domain
     format: mrs
     path: ./ruleset/happ-direct-domains.mrs
-    url: https://raw.githubusercontent.com/kemko/happ-routing/release/mihomo/direct-domains.mrs
+    url: https://github.com/kemko/happ-routing/releases/latest/download/direct-domains.mrs
     interval: 3600
     proxy: Proxy
   proxy-domains:
@@ -14,7 +14,7 @@ rule-providers:
     behavior: domain
     format: mrs
     path: ./ruleset/happ-proxy-domains.mrs
-    url: https://raw.githubusercontent.com/kemko/happ-routing/release/mihomo/proxy-domains.mrs
+    url: https://github.com/kemko/happ-routing/releases/latest/download/proxy-domains.mrs
     interval: 3600
     proxy: Proxy
   direct-ips:
@@ -22,7 +22,7 @@ rule-providers:
     behavior: ipcidr
     format: mrs
     path: ./ruleset/happ-direct-ips.mrs
-    url: https://raw.githubusercontent.com/kemko/happ-routing/release/mihomo/direct-ips.mrs
+    url: https://github.com/kemko/happ-routing/releases/latest/download/direct-ips.mrs
     interval: 3600
     proxy: Proxy
   proxy-ips:
@@ -30,7 +30,7 @@ rule-providers:
     behavior: ipcidr
     format: mrs
     path: ./ruleset/happ-proxy-ips.mrs
-    url: https://raw.githubusercontent.com/kemko/happ-routing/release/mihomo/proxy-ips.mrs
+    url: https://github.com/kemko/happ-routing/releases/latest/download/proxy-ips.mrs
     interval: 3600
     proxy: Proxy
 

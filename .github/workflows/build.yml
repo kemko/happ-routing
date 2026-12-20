@@ -52,24 +52,14 @@ jobs:
           go run .
           python3 scripts/profile.py
           bash scripts/mihomo.sh
-          cp LICENSE NOTICE sources.json dist/
-          cp happ-routing.json dist/routing-policy.json
-          cp -R licenses dist/
-          cp README.md dist/
-          cd dist
-          sha256sum geosite.dat geoip.dat happ-routing.json happ-import-link.txt manifest.json routing-policy.json mihomo-rules.yaml mihomo/*.txt mihomo/*.mrs > SHA256SUMS
-      - name: Publish latest files to release branch
-        if: github.event_name != 'pull_request'
+          bash scripts/release.sh
+      - name: Publish GitHub Release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          publish_dir="$RUNNER_TEMP/happ-routing-release"
-          git fetch --no-tags --depth=1 origin refs/heads/release
-          git worktree add --detach "$publish_dir" FETCH_HEAD
-          git -C "$publish_dir" rm -r --ignore-unmatch .
-          cp -a dist/. "$publish_dir/"
-          git -C "$publish_dir" add -A
-          if git -C "$publish_dir" diff --cached --quiet; then
-            echo "Release files are unchanged"
-            exit 0
-          fi
-          git -C "$publish_dir" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Update geodata $(date -u +%Y-%m-%d)"
-          git -C "$publish_dir" push origin HEAD:refs/heads/release
+          tag="geodata-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" dist/release/* \
+            --target "$GITHUB_SHA" --latest \
+            --title "Geodata $(date -u '+%Y-%m-%d %H:%M UTC')" \
+            --notes "Happ and Mihomo routing data from $GITHUB_SHA. Verify downloads with SHA256SUMS. Source lists and licenses are in sources.tar.gz."
