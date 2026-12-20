@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-20T09:16:50.626056611Z",
+  "built_at": "2026-12-20T19:52:10.837678749Z",
   "inputs": [
     {
       "kind": "domains",
@@ -124,8 +124,8 @@
   "outputs": [
     {
       "name": "geosite.dat",
-      "sha256": "1065272a14de0285a9096396ff3e8a2c01f058f338521d4625827fadbfdfb339",
-      "bytes": 61873156
+      "sha256": "328909dc58a5110eb8ca2c0010ce0f25b91d132d62f1c15862a725e0280157ef",
+      "bytes": 61873193
     },
     {
       "name": "geoip.dat",
@@ -144,8 +144,8 @@
     },
     {
       "name": "mihomo/proxy-domains.txt",
-      "sha256": "38ed998286f67b7d4d99855ca89afa3cdfe072ba4c3abbb2f47911f34e7125a4",
-      "bytes": 26733891
+      "sha256": "1538a5428ce8cccbe725e1570476d49ea2069337ebd1327e6bb9686f6e36efd8",
+      "bytes": 26733922
     },
     {
       "name": "mihomo/proxy-ips.txt",

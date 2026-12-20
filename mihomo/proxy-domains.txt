@@ -204938,6 +204938,7 @@
 +.ak-ru.ru
 +.ak-standart.ru
 +.ak-strannik.com
++.ak-team.com
 +.ak-tio.world
 +.ak-uc.ru
 +.ak-yug-audit.ru
@@ -685073,6 +685074,7 @@
 +.korea-yuzzhnaiia-lordfilm.ru
 +.korea1x-bet.com
 +.korea63.ru
++.koreader.rocks
 +.koreafillerexperts.com
 +.koreagreen.ru
 +.koreahas.com
